@@ -1,0 +1,11 @@
+{
+  "architecture": "DigitCNN :: Conv(1\u219232, 3x3) \u2192 ReLU \u2192 MaxPool(2) \u2192 Conv(32\u219264, 3x3) \u2192 ReLU \u2192 MaxPool(2) \u2192 Dropout(0.25) \u2192 Flatten \u2192 FC(3136\u2192128) \u2192 ReLU \u2192 Dropout(0.5) \u2192 FC(128\u219210)",
+  "test_accuracy": 0.9866,
+  "train_samples": 60000,
+  "test_samples": 10000,
+  "epochs": 2,
+  "optimizer": "Adam(lr=0.001)",
+  "input_shape": "1x28x28 grayscale",
+  "normalization": "mean=0.1307, std=0.3081",
+  "framework": "PyTorch 2.2.2"
+}
