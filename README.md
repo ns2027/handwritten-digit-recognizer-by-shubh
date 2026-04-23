@@ -266,3 +266,55 @@ Create `.vscode/launch.json` for one-key backend debugging (F5):
 ## License
 
 MIT — feel free to use, modify, and share.
+
+---
+
+## 🐳 Run everything with Docker (one command)
+
+If you'd rather not install Python, Node, or MongoDB locally, just run:
+
+```bash
+docker compose up --build
+```
+
+That builds three containers:
+
+| Container | Port | What it does |
+|-----------|------|--------------|
+| `mnist-mongo` | `27017` | MongoDB 7 with a persistent volume |
+| `mnist-backend` | `8001` | FastAPI + PyTorch CNN. **First launch trains the model (~3-5 min on CPU)** then starts the API. Weights are saved to a docker volume — subsequent launches start instantly. |
+| `mnist-frontend` | `3000` | Production React build served by nginx |
+
+Open **http://localhost:3000** when the logs say the backend is ready (`Uvicorn running on http://0.0.0.0:8001`).
+
+### Useful commands
+
+```bash
+# Run in the background
+docker compose up -d --build
+
+# Tail logs
+docker compose logs -f backend
+
+# Stop everything
+docker compose down
+
+# Stop AND wipe MongoDB + trained weights
+docker compose down -v
+
+# Rebuild only after code changes
+docker compose build backend && docker compose up -d backend
+```
+
+### Files added for Docker
+
+```
+docker-compose.yml          ← orchestrates mongo + backend + frontend
+backend/Dockerfile          ← python:3.11-slim + torch CPU + uvicorn
+backend/.dockerignore
+frontend/Dockerfile         ← multi-stage: node build → nginx serve
+frontend/nginx.conf         ← SPA fallback + asset caching
+frontend/.dockerignore
+```
+
+> **Note:** `REACT_APP_BACKEND_URL=http://localhost:8001` is baked in at build time because the React bundle runs in your **browser** (not the container), so it must reach the backend through the host-published port. If you change the backend port, update both `docker-compose.yml` (`backend.ports` and `frontend.build.args.REACT_APP_BACKEND_URL`) and rebuild.

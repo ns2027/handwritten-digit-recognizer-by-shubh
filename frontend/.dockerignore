@@ -1,0 +1,11 @@
+node_modules/
+build/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+README.md
+.env.local
+.env.development.local
+.env.production.local
+coverage/

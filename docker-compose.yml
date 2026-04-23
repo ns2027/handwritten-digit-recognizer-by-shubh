@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: mnist-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: mnist-backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      DB_NAME: mnist_vision
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8001:8001"
+    volumes:
+      # Persist trained weights across container rebuilds
+      - backend_weights:/app/ml/weights
+      # Persist downloaded MNIST dataset
+      - backend_data:/app/ml/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8001/api/"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 600s   # allow time for first-run training
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Browser hits backend via the host port, so use localhost (not the service name)
+        REACT_APP_BACKEND_URL: http://localhost:8001
+    container_name: mnist-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo_data:
+  backend_weights:
+  backend_data:

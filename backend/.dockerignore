@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env.local
+ml/data/
+ml/weights/
+.pytest_cache/
+.mypy_cache/
+.git/
+.gitignore
+Dockerfile
+.dockerignore
+README.md
+tests/
