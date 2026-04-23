@@ -1,0 +1,135 @@
+{
+  "theme": "light",
+  "archetype": "4",
+  "archetype_name": "Swiss & High-Contrast",
+  "typography": {
+    "headings": {
+      "font_family": "Outfit",
+      "import_url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap",
+      "styles": {
+        "h1": "text-4xl sm:text-5xl tracking-tighter font-extrabold uppercase",
+        "h2": "text-2xl sm:text-3xl tracking-tight font-bold",
+        "h3": "text-xl sm:text-2xl tracking-tight font-semibold",
+        "h4": "text-lg sm:text-xl font-medium",
+        "overline": "text-xs tracking-[0.2em] uppercase font-bold text-gray-500"
+      }
+    },
+    "body": {
+      "font_family": "JetBrains Mono",
+      "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap",
+      "styles": {
+        "base": "text-base font-normal leading-relaxed",
+        "sm": "text-sm font-normal",
+        "xs": "text-xs font-medium"
+      }
+    }
+  },
+  "colors": {
+    "background": {
+      "default": "#FAFAFA",
+      "surface": "#FFFFFF",
+      "surface_muted": "#F3F3F3"
+    },
+    "text": {
+      "primary": "#111111",
+      "secondary": "#666666",
+      "muted": "#999999",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "default": "#E5E5E5",
+      "strong": "#111111"
+    },
+    "primary": {
+      "default": "#111111",
+      "hover": "#333333",
+      "active": "#000000"
+    },
+    "accent": {
+      "red": "#E63946",
+      "red_hover": "#D62828",
+      "blue": "#002FA7",
+      "yellow": "#F4A261"
+    }
+  },
+  "layout": {
+    "spacing_scale": "generous",
+    "bento_grid": {
+      "type": "control_room",
+      "base_classes": "grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 p-4 md:p-8 max-w-7xl mx-auto",
+      "areas": {
+        "header": "col-span-full mb-8",
+        "canvas_widget": "col-span-full md:col-span-7 lg:col-span-6 row-span-2 min-h-[400px]",
+        "probability_widget": "col-span-full md:col-span-5 lg:col-span-6 row-span-2",
+        "upload_widget": "col-span-full md:col-span-6 lg:col-span-4",
+        "model_info_widget": "col-span-full md:col-span-6 lg:col-span-4",
+        "history_widget": "col-span-full lg:col-span-4"
+      }
+    },
+    "surfaces": {
+      "cards": "bg-white border border-[#111111]/10 rounded-none shadow-[4px_4px_0px_0px_rgba(17,17,17,0.1)] hover:shadow-[4px_4px_0px_0px_rgba(230,57,70,0.4)] transition-shadow duration-300 p-6 flex flex-col",
+      "glass": "backdrop-blur-xl bg-white/70 border-b border-[#111111]/10",
+      "technical_grid": "bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "inline-flex items-center justify-center bg-[#E63946] text-white font-mono text-sm uppercase tracking-wider font-bold py-3 px-6 rounded-none border border-transparent hover:bg-[#111111] hover:text-white transition-colors duration-200",
+      "secondary": "inline-flex items-center justify-center bg-transparent text-[#111111] font-mono text-sm uppercase tracking-wider font-bold py-3 px-6 rounded-none border-2 border-[#111111] hover:bg-[#111111] hover:text-white transition-colors duration-200",
+      "icon": "p-2 hover:bg-gray-100 border border-transparent hover:border-gray-200 transition-colors"
+    },
+    "inputs": {
+      "text": "flex h-10 w-full rounded-none border-b-2 border-gray-300 bg-transparent px-3 py-2 text-sm focus-visible:outline-none focus-visible:border-[#111111] transition-colors font-mono disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "canvas": {
+      "container": "relative bg-white border-2 border-[#111111] w-full aspect-square md:aspect-[4/3] touch-none cursor-crosshair shadow-[8px_8px_0px_0px_rgba(17,17,17,1)]",
+      "clear_button": "absolute top-4 right-4 z-10"
+    },
+    "probability_chart": {
+      "container": "flex-1 flex flex-col justify-center gap-3 w-full",
+      "bar_bg": "h-6 w-full bg-gray-100 rounded-none overflow-hidden flex items-center border border-gray-200",
+      "bar_fill": "h-full bg-[#111111] transition-all duration-500 ease-out",
+      "bar_fill_high": "h-full bg-[#E63946] transition-all duration-500 ease-out",
+      "label": "font-mono text-sm w-8 font-bold",
+      "value": "font-mono text-xs ml-auto pr-2"
+    },
+    "history_panel": {
+      "grid": "grid grid-cols-2 gap-3 mt-4",
+      "item": "group relative border border-gray-200 p-2 bg-gray-50 flex items-center gap-3 hover:border-[#111111] transition-colors",
+      "thumbnail": "w-12 h-12 bg-white border border-gray-300 object-contain mix-blend-multiply",
+      "prediction": "text-2xl font-headings font-bold text-[#E63946]",
+      "confidence": "text-xs font-mono text-gray-500"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-out",
+    "chart_bars": "transition-[width] duration-500 cubic-bezier(0.4, 0, 0.2, 1)",
+    "page_load": "animate-in fade-in slide-in-from-bottom-4 duration-700"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "stroke_width": "2",
+    "size": "24"
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/25626431/pexels-photo-25626431.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "background_texture",
+        "description": "Abstract black and white multimodal model representation, used as a subtle header or model info widget background texture."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install JetBrains Mono and Outfit fonts via Google Fonts in index.html.",
+    "Do not use generic border-radius. This design is Brutalist/Swiss and relies on sharp corners (rounded-none).",
+    "For the Canvas component, use a robust library like react-signature-canvas or implement raw HTML5 canvas to handle touch/mouse events properly. The canvas background should be white, stroke black.",
+    "Implement the 'Bento Grid' layout using the classes specified in layout.bento_grid.areas.",
+    "Use Lucide-react for all icons (Clear, Upload, History, Info).",
+    "For probability bar chart, render a list of 10 bars (0-9). Highlight the highest probability bar with accent.red (#E63946).",
+    "Use solid hard shadows (shadow-[4px_4px_0px_0px_rgba(17,17,17,0.1)]) to enforce the brutalist style on cards.",
+    "The hero/header should have the title 'MNIST VISION' in H1 uppercase.",
+    "Add 'data-testid' to interactive elements (e.g. data-testid='predict-button', data-testid='clear-canvas-button').",
+    "Model Info section should show a sleek description of the PyTorch CNN architecture in mono font."
+  ]
+}
