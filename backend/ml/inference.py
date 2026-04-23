@@ -278,11 +278,11 @@ def predict_multi_from_image(
         dh = bottom - top + 1
         dw = right - left + 1
         pad = max(2, int(0.12 * max(dh, dw)))
-        t = max(0, top - pad)
-        b = min(H, bottom + pad + 1)
-        l = max(0, left - pad)
-        r = min(W, right + pad + 1)
-        region = arr[t:b, l:r]
+        top_coord = max(0, top - pad)
+        bottom_coord = min(H, bottom + pad + 1)
+        left_coord = max(0, left - pad)
+        right_coord = min(W, right + pad + 1)
+        region = arr[top_coord:bottom_coord, left_coord:right_coord]
         tensor = _region_to_tensor(region)
         with torch.no_grad():
             logits = _model(tensor)
@@ -294,7 +294,7 @@ def predict_multi_from_image(
             "digit": digit,
             "confidence": conf,
             "probabilities": [float(p) for p in probs],
-            "bbox": [int(l), int(t), int(r - l), int(b - t)],
+            "bbox": [int(left_coord), int(top_coord), int(right_coord - left_coord), int(bottom_coord - top_coord)],
             "thumbnail": _thumb_from_region(region),
         })
 
@@ -314,4 +314,3 @@ def predict_multi_from_base64(data: str) -> Dict:
 
 def predict_multi_from_bytes(raw: bytes) -> Dict:
     return predict_multi_from_image(Image.open(io.BytesIO(raw)))
-
