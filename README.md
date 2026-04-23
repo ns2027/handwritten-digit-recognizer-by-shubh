@@ -318,3 +318,18 @@ frontend/.dockerignore
 ```
 
 > **Note:** `REACT_APP_BACKEND_URL=http://localhost:8001` is baked in at build time because the React bundle runs in your **browser** (not the container), so it must reach the backend through the host-published port. If you change the backend port, update both `docker-compose.yml` (`backend.ports` and `frontend.build.args.REACT_APP_BACKEND_URL`) and rebuild.
+
+---
+
+## 🤖 Continuous Integration (GitHub Actions)
+
+The repo ships with `.github/workflows/ci.yml` that runs on every push / PR to `main` or `master`:
+
+| Job | What it does |
+|-----|--------------|
+| **lint-backend** | `ruff check backend` — catches Python syntax & style issues |
+| **lint-frontend** | `eslint src/**/*.{js,jsx}` (report-only for now) |
+| **docker-build** | Builds both `backend` and `frontend` Docker images in parallel using BuildKit + GHA cache |
+| **smoke-test** | `docker compose up`, waits for `/api/` to respond, hits `/api/model-info`, tears down |
+
+No secrets needed — everything runs in the public runner. Add `IMAGE_REGISTRY` secrets later if you want to push the images to GHCR / Docker Hub.
