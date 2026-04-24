@@ -333,3 +333,19 @@ The repo ships with `.github/workflows/ci.yml` that runs on every push / PR to `
 | **smoke-test** | `docker compose up`, waits for `/api/` to respond, hits `/api/model-info`, tears down |
 
 No secrets needed — everything runs in the public runner. Add `IMAGE_REGISTRY` secrets later if you want to push the images to GHCR / Docker Hub.
+
+---
+
+## 🗺 Flowcharts & diagrams
+
+See **[`docs/flowchart.md`](docs/flowchart.md)** for Mermaid diagrams of:
+
+1. System architecture (browser ↔ frontend ↔ backend ↔ MongoDB)
+2. Single-digit prediction pipeline
+3. Multi-digit segmentation & classification flow
+4. DigitCNN architecture
+5. Training lifecycle (`ml/train.py`)
+6. Frontend UI state machine
+7. Docker-compose runtime topology
+
+They render automatically on GitHub, or in VS Code with the *Markdown Preview Mermaid Support* extension.
